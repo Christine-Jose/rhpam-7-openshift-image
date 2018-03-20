@@ -239,6 +239,11 @@ parameters:
   name: IMAGE_STREAM_NAMESPACE
   value: openshift
   required: true
+- displayName: ImageStream Tag
+  description: A named pointer to an image in an image stream. Default is "1.0".
+  name: IMAGE_STREAM_TAG
+  value: "1.0"
+  required: false
 - displayName: MySQL Image Stream Tag
   description: The tag to use for the "mysql" image stream.  Typically, this aligns
     with the major.minor version of MySQL.
@@ -250,14 +255,12 @@ parameters:
   name: MAVEN_REPO_URL
   required: false
 - displayName: Maven repository username
-  description: Username to access the Maven repository. If using Business Central, will have to match KIE_ADMIN_USER.
-    Default is "adminUser".
+  description: Username to access the Maven repository. If using Business Central, will have to match KIE_ADMIN_USER. No default specified.
   name: MAVEN_REPO_USERNAME
   value: adminUser
   required: false
 - displayName: Maven repository password
-  description: Password to access the Maven repository. If using Business Central, will have to match KIE_ADMIN_PWD.
-    No default specified.
+  description: Password to access the Maven repository. If using Business Central, will have to match KIE_ADMIN_PWD. No default specified.
   name: MAVEN_REPO_PASSWORD
   required: false
 - displayName: Business Central Volume Capacity
@@ -280,7 +283,6 @@ objects:
       application: "${APPLICATION_NAME}"
     annotations:
       description: The Business Central web server's http port.
-      service.alpha.openshift.io/dependencies: '[{"name": "${APPLICATION_NAME}-mysql", "kind": "Service"}]'
 - kind: Service
   apiVersion: v1
   spec:
@@ -295,7 +297,6 @@ objects:
       application: "${APPLICATION_NAME}"
     annotations:
       description: The Business Central web server's https port.
-      service.alpha.openshift.io/dependencies: '[{"name": "${APPLICATION_NAME}-mysql", "kind": "Service"}]'
 - kind: Service
   apiVersion: v1
   spec:
@@ -310,7 +311,6 @@ objects:
       application: "${APPLICATION_NAME}"
     annotations:
       description: The KIE server web server's http port.
-      service.alpha.openshift.io/dependencies: '[{"name": "${APPLICATION_NAME}-mysql", "kind": "Service"},{"name": "${APPLICATION_NAME}-rhbacentr", "kind": "Service"}]'
 - kind: Service
   apiVersion: v1
   spec:
@@ -325,7 +325,6 @@ objects:
       application: "${APPLICATION_NAME}"
     annotations:
       description: The KIE server web server's https port.
-      service.alpha.openshift.io/dependencies: '[{"name": "${APPLICATION_NAME}-mysql", "kind": "Service"},{"name": "${APPLICATION_NAME}-rhbacentr", "kind": "Service"}]'
 - kind: Service
   apiVersion: v1
   spec:
@@ -414,7 +413,7 @@ objects:
         from:
           kind: ImageStreamTag
           namespace: "${IMAGE_STREAM_NAMESPACE}"
-          name: rhba70-businesscentral-openshift:1.0
+          name: "rhba70-businesscentral-openshift:${IMAGE_STREAM_TAG}"
     - type: ConfigChange
     replicas: 1
     selector:
@@ -475,24 +474,6 @@ objects:
             value: "${KIE_SERVER_PWD}"
           - name: KIE_SERVER_USER
             value: "${KIE_SERVER_USER}"
-          - name: DB_SERVICE_PREFIX_MAPPING
-            value: "${APPLICATION_NAME}-mysql=DB"
-          - name: DB_JNDI
-            value: "${DB_JNDI}"
-          - name: DB_USERNAME
-            value: "${DB_USERNAME}"
-          - name: DB_PASSWORD
-            value: "${DB_PASSWORD}"
-          - name: DB_DATABASE
-            value: "${DB_DATABASE}"
-          - name: TX_DATABASE_PREFIX_MAPPING
-            value: "${APPLICATION_NAME}-mysql=DB"
-          - name: DB_MIN_POOL_SIZE
-            value: "${DB_MIN_POOL_SIZE}"
-          - name: DB_MAX_POOL_SIZE
-            value: "${DB_MAX_POOL_SIZE}"
-          - name: DB_TX_ISOLATION
-            value: "${DB_TX_ISOLATION}"
           - name: HTTPS_KEYSTORE_DIR
             value: "/etc/businesscentral-secret-volume"
           - name: HTTPS_KEYSTORE
@@ -534,7 +515,7 @@ objects:
         from:
           kind: ImageStreamTag
           namespace: "${IMAGE_STREAM_NAMESPACE}"
-          name: rhba70-kieserver-openshift:1.0
+          name: "rhba70-kieserver-openshift:${IMAGE_STREAM_TAG}"
     - type: ConfigChange
     replicas: 1
     selector:
