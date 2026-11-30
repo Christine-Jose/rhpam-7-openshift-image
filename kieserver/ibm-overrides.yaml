@@ -1,0 +1,18 @@
+schema_version: 1
+
+# Purpose: IBM overrides for building this image on the IBM delivery platform
+#          (outside of Red Hat OSBS/Brew). Applied on top of image.yaml and
+#          branch-overrides.yaml.
+#   Usage: cekit build --overrides-file kieserver/branch-overrides.yaml \
+#                      --overrides-file kieserver/ibm-overrides.yaml
+
+# Publicly pullable base image, no registry login required.
+from: "registry.access.redhat.com/ubi9/ubi-minimal:latest"
+version: "8.0.9"
+
+# Red Hat content sets are only meaningful to OSBS/Brew.
+packages:
+  content_sets_file: null
+
+# TODO: re-point the artifact URLs once the artifacts are uploaded to TaaS
+#       Artifactory (add an `artifacts:` list with name/url/md5 entries).
