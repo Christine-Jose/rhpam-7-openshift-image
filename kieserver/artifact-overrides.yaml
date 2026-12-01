@@ -1,15 +1,5 @@
 schema_version: 1
 
-# Purpose: Artifact overrides are for replacing "non-plain" artifacts with
-#          "plain" artifacts. Useful, for example, when referenced modules have
-#          not updated from "path" to "name". See "Artifact types" here:
-#          https://docs.cekit.io/en/latest/descriptor/module.html#artifact-types
-#          Currently used for jenkins builds for continuous integration.
-#   Usage: cekit build --overrides-file branch-overrides.yaml \
-#                      --overrides-file artifact-overrides.yaml
-
-artifacts:
-  - name: jboss-eap-7.4.23.GA-JBEAP-30487-image-builder-maven-repository.zip
-    url: https://download.eng.bos.redhat.com/devel/candidates/middleware/eap/JBEAP-7.4.23.GA-CR2/jboss-eap-7.4.23.GA-JBEAP-30487-image-builder-maven-repository.zip
-    md5: ad241f94dd8389d8804a3c3ab4ab30c1
-
+# Artifact overrides for CEKit build
+# Used in CI / Brew to provide external artifact URLs / md5 checksums.
+# Locally, artifacts are resolved directly from ~/.cekit/cache.

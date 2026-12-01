@@ -1,8 +1,8 @@
 schema_version: 1
 
 name: "ibm-bamoe/bamoe-smartrouter-rhel9"
-description: "IBM Smart Router 8.0 container image"
-version: "8.0.9"
+description: "IBM Smart Router 8.1 container image"
+version: "8.1.0"
 from: "registry.redhat.io/ubi9/ubi-minimal:latest"
 labels:
   - name: "com.redhat.component"
@@ -10,11 +10,11 @@ labels:
   - name: "io.k8s.description"
     value: "Platform for running IBM Business Automation Manager Open Editions Process Automation Manager Smart Router"
   - name: "io.k8s.display-name"
-    value: "IBM Smart Router 8.0"
+    value: "IBM Smart Router 8.1"
   - name: "io.openshift.expose-services"
     value: "9000:http"
   - name: "io.openshift.tags"
-    value: "javaee,rhpam7,ibm-bamoe"
+    value: "jakartaee,rhpam8,ibm-bamoe"
 envs:
   - name: "SCRIPT_DEBUG"
     example: "true"
@@ -86,32 +86,37 @@ ports:
   - value: 9000
 modules:
   repositories:
-    - name: cct_module
+    - name: openjdk
       git:
-        url: https://github.com/jboss-openshift/cct_module.git
-        ref: 0.39.x
-    - name: jboss-eap-modules
+        url: https://github.com/jboss-container-images/rh-openjdk-containers.git
+        ref: ubi9-wildfly-40
+    - name: wildfly-cekit-modules
       git:
-        url: https://github.com/jboss-container-images/jboss-eap-modules.git
-        ref: 7.4.x
+        url: https://github.com/wildfly/wildfly-cekit-modules.git
+        ref: 0.35.2
     - name: rhpam-7-image
       git:
         url: https://github.com/jboss-container-images/rhpam-7-image.git
-        ref: main
+        ref: 8.1.x-blue
     - name: jboss-kie-modules
       git:
         url: https://github.com/jboss-container-images/jboss-kie-modules.git
-        ref: main
+        ref: 8.1.x-blue
   install:
+    - name: jboss.container.user
+      version: "2.0+jboss1"
     - name: jboss.kie.common.dependencies
     - name: jboss.container.openjdk.jdk
-      version: "11"
-    - name: dynamic-resources
+      version: "17"
+    - name: jboss.container.java.jvm
+    - name: jboss.container.wildfly.dynamic-resources
+      version: "2.0"
+    - name: jboss.container.java.proxy
     - name: ibm-bamoe-8-smartrouter
-    - name: jboss.container.util.logging.bash
+    - name: jboss.container.util.logging
     - name: jboss-kie-common
     - name: jboss-kie-smartrouter
-    - name: jboss.kie.pkg-update
+    - name: jboss.container.util.pkg-update
 packages:
   content_sets_file: content_sets.yml
   manager: microdnf

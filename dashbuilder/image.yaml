@@ -1,8 +1,8 @@
 schema_version: 1
 
 name: "ibm-bamoe/bamoe-dashbuilder-rhel9"
-description: "IBM Standalone Dashbuilder 8.0 container image"
-version: "8.0.9"
+description: "IBM Standalone Dashbuilder 8.1 container image"
+version: "8.1.0"
 from: "registry.redhat.io/ubi9/ubi-minimal:latest"
 labels:
   - name: "com.redhat.component"
@@ -10,15 +10,12 @@ labels:
   - name: "io.k8s.description"
     value: "Platform for running IBM Business Automation Manager Open Editions Standalone Dashbuilder"
   - name: "io.k8s.display-name"
-    value: "IBM Standalone Dashbuilder 8.0"
+    value: "IBM Standalone Dashbuilder 8.1"
   - name: "io.openshift.expose-services"
     value: "8080:http,8443:https"
   - name: "io.openshift.tags"
-    value: "javaee,eap,eap7,rhpam8,dashbuilder,ibm-bamoe"
+    value: "jakartaee,eap,eap8,rhpam8,dashbuilder,ibm-bamoe"
 envs:
-  - name: "CONFIG_ADJUSTMENT_MODE"
-    value: "xml"
-    description: "The new modules from wildfly-cekit-modules supports configuration using CLI and XML, for now we still using XML"
   - name: "SCRIPT_DEBUG"
     example: "true"
     description: "If set to true, ensures that the bash scripts are executed with the -x option, printing the commands and their arguments as they are executed."
@@ -81,74 +78,58 @@ ports:
   - value: 8778
 modules:
   repositories:
-    - name: cct_module
+    - name: openjdk
       git:
-        url: https://github.com/jboss-openshift/cct_module.git
-        ref: 0.39.x
-    - name: jboss-eap-modules
-      git:
-        url: https://github.com/jboss-container-images/jboss-eap-modules.git
-        ref: 7.4.x
-    - name: jboss-eap-7-image
-      git:
-        url: https://github.com/jboss-container-images/jboss-eap-7-image.git
-        ref: eap74-dev
+        url: https://github.com/jboss-container-images/rh-openjdk-containers.git
+        ref: ubi9-wildfly-40
     - name: wildfly-cekit-modules
       git:
         url: https://github.com/wildfly/wildfly-cekit-modules.git
-        ref: 0.18.x
+        ref: 0.35.2
     - name: rhpam-7-image
       git:
         url: https://github.com/jboss-container-images/rhpam-7-image.git
-        ref: main
+        ref: 8.1.x-blue
     - name: jboss-kie-modules
       git:
         url: https://github.com/jboss-container-images/jboss-kie-modules.git
-        ref: main
+        ref: 8.1.x-blue
   install:
+    - name: jboss.container.user
+      version: "2.0+jboss1"
     - name: jboss.kie.common.dependencies
     - name: jboss.container.openjdk.jdk
-      version: "11"
-    - name: eap-74-latest
-      version: "7.4-latest"
-    - name: jboss.container.eap.setup
-    - name: dynamic-resources
+      version: "17"
+    - name: jboss.container.wildfly.dynamic-resources
+      version: "2.0"
+    - name: jboss.kie.eap81.server
+      version: "8.1.0"
     - name: ibm-bamoe-8-dashbuilder
-    - name: jboss.container.jolokia.bash
-    # TODO move the standalone.conf from cd.jolokia module to another place.
-    - name: jboss.eap.cd.jolokia
-      version: "1.0-kie"
-    - name: os-eap7-openshift
-      version: "1.0-kie"
     - name: jboss.eap.config.openshift
-      version: "EAP7.4.0-kie"
-    # TODO: migrate both when it gets merged:
-    # https://github.com/wildfly/wildfly-cekit-modules/pull/190
-    - name: os-eap-launch
-      version: "1.0-kie"
-    - name: os-eap7-launch
-      version: "1.0-kie"
+      version: "EAP8.1.0-kie"
     - name: jboss-kie-db-drivers
+    - name: jboss.container.wildfly.run
+      version: "2.0"
     - name: jboss.container.wildfly.launch.access-log-valve
-    - name: jboss.container.wildfly.launch.https
+    - name: jboss.container.wildfly.launch.datasources
     - name: jboss.container.wildfly.launch.messaging
+      version: "2.0"
     - name: jboss.container.wildfly.launch.json-logging
+    - name: jboss.container.wildfly.launch.mp-config
     - name: jboss.container.wildfly.launch-config.config
     - name: jboss.container.wildfly.launch-config.os
     - name: jboss.container.wildfly.launch.jgroups
     - name: jboss.container.wildfly.launch.elytron
-    - name: jboss.container.wildfly.launch.keycloak
-    - name: os-eap7-sso-adapters
-      version: "7.6.12-kie"
+    - name: jboss.container.wildfly.launch.oidc
+    - name: jboss.container.wildfly.launch.tracing
     - name: jboss.container.wildfly.launch.deployment-scanner
     - name: jboss.container.wildfly.launch.extensions
-    - name: openshift-layer
-    - name: jboss.container.util.logging.bash
-    - name: jboss.container.eap.prometheus.config
-      version: "7.4-kie"
+    - name: jboss.container.wildfly.launch.statefulset
+    - name: jboss.container.util.logging
+    - name: jboss-kie-common
     - name: jboss-kie-wildfly-common
     - name: jboss-kie-dashbuilder
-    - name: jboss.kie.pkg-update
+    - name: jboss.container.util.pkg-update
 packages:
   manager: microdnf
   content_sets_file: content_sets.yml
@@ -162,4 +143,6 @@ osbs:
 run:
   user: 185
   cmd:
-    - "/opt/eap/bin/openshift-launch.sh"
+    - "sh"
+    - "-c"
+    - "${JBOSS_CONTAINER_WILDFLY_RUN_MODULE}/run"

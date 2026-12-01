@@ -3,7 +3,7 @@ apiVersion: v1
 metadata:
   name: ibm-bamoe8-image-streams
   annotations:
-    description: ImageStream definitions for IBM Business Automation Manager Open Editions 8.0
+    description: ImageStream definitions for IBM Business Automation Manager Open Editions 8.1
     openshift.io/provider-display-name: IBM, Inc.
 items:
   - kind: ImageStream
@@ -11,145 +11,145 @@ items:
     metadata:
       name: bamoe-businesscentral-rhel9
       annotations:
-        openshift.io/display-name: IBM Process Automation Manager Business Central 8.0
+        openshift.io/display-name: IBM Business Central 8.1
         openshift.io/provider-display-name: IBM, Inc.
     spec:
       tags:
-        - name: '8.0.9'
+        - name: '8.1.0'
           annotations:
-            description: IBM Process Automation Manager 8.0 - Business Central image.
+            description: IBM Business Central 8.1 image.
             iconClass: icon-jboss
-            tags: ibm-bamoe
-            supports: ibm-bamoe:8.0
-            version: '8.0.9'
+            tags: jakartaee,eap,eap8,rhpam8,ibm-bamoe
+            supports: ibm-bamoe:8.1
+            version: '8.1.0'
           referencePolicy:
             type: Local
           from:
             kind: DockerImage
-            name: registry.connect.redhat.com/ibm-bamoe/bamoe-businesscentral-rhel9:8.0.9
+            name: registry.connect.redhat.com/ibm-bamoe/bamoe-businesscentral-rhel9:8.1.0
   - kind: ImageStream
     apiVersion: v1
     metadata:
       name: bamoe-businesscentral-monitoring-rhel9
       annotations:
-        openshift.io/display-name: IBM Process Automation Manager Business Central Monitoring 8.0
+        openshift.io/display-name: IBM Business Central Monitoring 8.1
         openshift.io/provider-display-name: IBM, Inc.
     spec:
       tags:
-        - name: '8.0.9'
+        - name: '8.1.0'
           annotations:
-            description: IBM Process Automation Manager 8.0 - Business Central Monitoring image.
+            description: IBM Business Central Monitoring 8.1 image.
             iconClass: icon-jboss
-            tags: ibm-bamoe
-            supports: ibm-bamoe:8.0
-            version: '8.0.9'
+            tags: jakartaee,eap,eap8,rhpam8,ibm-bamoe
+            supports: ibm-bamoe:8.1
+            version: '8.1.0'
           referencePolicy:
             type: Local
           from:
             kind: DockerImage
-            name: registry.connect.redhat.com/ibm-bamoe/bamoe-businesscentral-monitoring-rhel9:8.0.9
+            name: registry.connect.redhat.com/ibm-bamoe/bamoe-businesscentral-monitoring-rhel9:8.1.0
   - kind: ImageStream
     apiVersion: v1
     metadata:
       name: bamoe-controller-rhel9
       annotations:
-        openshift.io/display-name: IBM Process Automation Manager Standalone Controller 8.0
+        openshift.io/display-name: IBM Standalone Controller 8.1
         openshift.io/provider-display-name: IBM, Inc.
     spec:
       tags:
-        - name: '8.0.9'
+        - name: '8.1.0'
           annotations:
-            description: IBM Process Automation Manager 8.0 - Standalone Controller image.
+            description: IBM Standalone Controller 8.1 image.
             iconClass: icon-jboss
-            tags: ibm-bamoe
-            supports: ibm-bamoe:8.0
-            version: '8.0.9'
+            tags: jakartaee,eap,eap8,rhpam8,ibm-bamoe
+            supports: ibm-bamoe:8.1
+            version: '8.1.0'
           referencePolicy:
             type: Local
           from:
             kind: DockerImage
-            name: registry.connect.redhat.com/ibm-bamoe/bamoe-controller-rhel9:8.0.9
+            name: registry.connect.redhat.com/ibm-bamoe/bamoe-controller-rhel9:8.1.0
   - kind: ImageStream
     apiVersion: v1
     metadata:
       name: bamoe-dashbuilder-rhel9
       annotations:
-        openshift.io/display-name: IBM Process Automation Manager Dashbuilder 8.0
+        openshift.io/display-name: IBM Standalone Dashbuilder 8.1
         openshift.io/provider-display-name: IBM, Inc.
     spec:
       tags:
-        - name: '8.0.9'
+        - name: '8.1.0'
           annotations:
-            description: IBM Process Automation Manager 8.0 - Standalone Dashbuilder image.
+            description: IBM Standalone Dashbuilder 8.1 image.
             iconClass: icon-jboss
-            tags: ibm-bamoe,dashbuilder
-            supports: ibm-bamoe:8.0
-            version: '8.0.9'
+            tags: jakartaee,eap,eap8,rhpam8,dashbuilder,ibm-bamoe
+            supports: ibm-bamoe:8.1
+            version: '8.1.0'
           referencePolicy:
             type: Local
           from:
             kind: DockerImage
-            name: registry.connect.redhat.com/ibm-bamoe/bamoe-dashbuilder-rhel9:8.0.9
+            name: registry.connect.redhat.com/ibm-bamoe/bamoe-dashbuilder-rhel9:8.1.0
   - kind: ImageStream
     apiVersion: v1
     metadata:
       name: bamoe-kieserver-rhel9
       annotations:
-        openshift.io/display-name: IBM Process Automation Manager KIE Server 8.0
+        openshift.io/display-name: IBM KIE Server 8.1
         openshift.io/provider-display-name: IBM, Inc.
     spec:
       tags:
-        - name: '8.0.9'
+        - name: '8.1.0'
           annotations:
-            description: IBM Process Automation Manager 8.0 - KIE Server image.
+            description: IBM KIE Server 8.1 image.
             iconClass: icon-jboss
-            tags: ibm-bamoe
-            supports: ibm-bamoe:8.0
-            version: '8.0.9'
+            tags: builder,jakartaee,eap,eap8,rhpam8,ibm-bamoe
+            supports: ibm-bamoe:8.1
+            version: '8.1.0'
           referencePolicy:
             type: Local
           from:
             kind: DockerImage
-            name: registry.connect.redhat.com/ibm-bamoe/bamoe-kieserver-rhel9:8.0.9
+            name: registry.connect.redhat.com/ibm-bamoe/bamoe-kieserver-rhel9:8.1.0
   - kind: ImageStream
     apiVersion: v1
     metadata:
       name: bamoe-smartrouter-rhel9
       annotations:
-        openshift.io/display-name: IBM Process Automation Manager Smart Router 8.0
+        openshift.io/display-name: IBM Smart Router 8.1
         openshift.io/provider-display-name: IBM, Inc.
     spec:
       tags:
-        - name: '8.0.9'
+        - name: '8.1.0'
           annotations:
-            description: IBM Process Automation Manager 8.0 - Smart Router image.
+            description: IBM Smart Router 8.1 image.
             iconClass: icon-jboss
-            tags: ibm-bamoe
-            supports: ibm-bamoe:8.0
-            version: '8.0.9'
+            tags: jakartaee,rhpam8,ibm-bamoe
+            supports: ibm-bamoe:8.1
+            version: '8.1.0'
           referencePolicy:
             type: Local
           from:
             kind: DockerImage
-            name: registry.connect.redhat.com/ibm-bamoe/bamoe-smartrouter-rhel9:8.0.9
+            name: registry.connect.redhat.com/ibm-bamoe/bamoe-smartrouter-rhel9:8.1.0
   - kind: ImageStream
     apiVersion: v1
     metadata:
       name: bamoe-process-migration-rhel9
       annotations:
-        openshift.io/display-name: IBM Process Automation Manager Process Migration 8.0
+        openshift.io/display-name: IBM Process Migration 8.1
         openshift.io/provider-display-name: IBM, Inc.
     spec:
       tags:
-        - name: '8.0.9'
+        - name: '8.1.0'
           annotations:
-            description: IBM Process Automation Manager 8.0 - Process Migration image.
+            description: IBM Process Migration 8.1 image.
             iconClass: icon-jboss
-            tags: ibm-bamoe
-            supports: ibm-bamoe:8.0
-            version: '8.0.9'
+            tags: jakartaee,rhpam8,quarkus,ibm-bamoe
+            supports: ibm-bamoe:8.1
+            version: '8.1.0'
           referencePolicy:
             type: Local
           from:
             kind: DockerImage
-            name: registry.connect.redhat.com/ibm-bamoe/bamoe-process-migration-rhel9:8.0.9
+            name: registry.connect.redhat.com/ibm-bamoe/bamoe-process-migration-rhel9:8.1.0
