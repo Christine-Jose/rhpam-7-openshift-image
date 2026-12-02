@@ -1,0 +1,39 @@
+schema_version: 1
+
+# Purpose: IBM overrides for building this image on the IBM delivery platform.
+#          Sets public UBI 9 minimal base image, BAMOE 8.1.0 version, disables OSBS
+#          content sets, and defines artifact download URLs from TaaS Artifactory.
+
+from: "registry.access.redhat.com/ubi9/ubi-minimal:latest"
+version: "8.1.0"
+
+packages:
+  content_sets_file: null
+
+artifacts:
+  - name: "jboss-eap-8.1"
+    target: "jboss-eap-8.1.zip"
+    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/jboss-eap-8.1.zip"
+    md5: "73b7cd2d53b0df1051154605f479e90d"
+
+  - name: "bamoe_kie_server_distribution.zip"
+    target: "bamoe-8.1.0-kie-server-ee10.zip"
+    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/bamoe-8.1.0-kie-server-ee10.zip"
+    md5: "674cc34040a8f63aa0a44be738a7ca37"
+
+  - name: "bamoe_business_central_distribution.zip"
+    target: "bamoe-8.1.0-business-central-eap8-deployable.zip"
+    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/bamoe-8.1.0-business-central-eap8-deployable.zip"
+    md5: "379c015c0a0e09c092cabbc763ee6e9f"
+
+  - name: "slf4j-simple.jar"
+    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/slf4j-simple.jar"
+    md5: "44e25fa5b93454bc9cfc005f8cb98b53"
+
+  - name: "kie-server-services-jbpm-cluster-7.81.1.Final-redhat-00006.jar"
+    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/kie-server-services-jbpm-cluster-7.81.1.Final-redhat-00006.jar"
+    md5: "8c02331a762ed9f905ba7d7217a92c3c"
+
+  - name: "jbpm-event-emitters-kafka-7.81.1.Final-redhat-00006.jar"
+    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/jbpm-event-emitters-kafka-7.81.1.Final-redhat-00006.jar"
+    md5: "617e69207579e247cb1074e9a0991cda"

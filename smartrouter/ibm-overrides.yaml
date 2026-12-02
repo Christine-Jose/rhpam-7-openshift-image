@@ -1,0 +1,17 @@
+schema_version: 1
+
+# Purpose: IBM overrides for building this image on the IBM delivery platform.
+#          Sets public UBI 9 minimal base image, BAMOE 8.1.0 version, disables OSBS
+#          content sets, and defines artifact download URLs from TaaS Artifactory.
+
+from: "registry.access.redhat.com/ubi9/ubi-minimal:latest"
+version: "8.1.0"
+
+packages:
+  content_sets_file: null
+
+artifacts:
+  - name: "bamoe_add_ons_distribution.zip"
+    target: "bamoe-8.1.0-add-ons.zip"
+    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/bamoe-8.1.0-add-ons.zip"
+    md5: "b9ec6734e76c272c2bfc90bc5caef1ae"
