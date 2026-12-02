@@ -19,4 +19,4 @@ artifacts:
   - name: "bamoe_business_central_monitoring_distribution.zip"
     target: "bamoe-8.1.0-monitoring-eap8.zip"
     url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/bamoe-8.1.0-monitoring-eap8.zip"
-    md5: "75d1d3a0ed22f36bfeb34b2eec3eedee"
+    md5: "711179c4dbf58d036309fd11787f1fd1"

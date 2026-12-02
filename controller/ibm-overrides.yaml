@@ -19,4 +19,4 @@ artifacts:
   - name: "bamoe_add_ons_distribution.zip"
     target: "bamoe-8.1.0-add-ons.zip"
     url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/bamoe-8.1.0-add-ons.zip"
-    md5: "b9ec6734e76c272c2bfc90bc5caef1ae"
+    md5: "e947c0660b799905d2c862265dbbeb7d"

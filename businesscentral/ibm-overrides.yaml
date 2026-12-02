@@ -19,4 +19,4 @@ artifacts:
   - name: "bamoe_business_central_distribution.zip"
     target: "bamoe-8.1.0-business-central-eap8-deployable.zip"
     url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/bamoe-8.1.0-business-central-eap8-deployable.zip"
-    md5: "379c015c0a0e09c092cabbc763ee6e9f"
+    md5: "7350a172227231b1406d3d2178de2d7f"
