@@ -13,27 +13,27 @@ packages:
 artifacts:
   - name: "jboss-eap-8.1"
     target: "jboss-eap-8.1.zip"
-    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/jboss-eap-8.1.zip"
+    url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/kie/rhba/bamoe/8.1.0.redhat-00002/jboss-eap-8.1.zip"
     md5: "73b7cd2d53b0df1051154605f479e90d"
 
   - name: "bamoe_kie_server_distribution.zip"
     target: "bamoe-8.1.0-kie-server-ee10.zip"
-    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/bamoe-8.1.0-kie-server-ee10.zip"
+    url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/kie/rhba/bamoe/8.1.0.redhat-00002/bamoe-8.1.0-kie-server-ee10.zip"
     md5: "6fc15152a62da021dea444b34d39a2ff"
 
   - name: "bamoe_business_central_distribution.zip"
     target: "bamoe-8.1.0-business-central-eap8-deployable.zip"
-    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/bamoe-8.1.0-business-central-eap8-deployable.zip"
+    url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/kie/rhba/bamoe/8.1.0.redhat-00002/bamoe-8.1.0-business-central-eap8-deployable.zip"
     md5: "7350a172227231b1406d3d2178de2d7f"
 
   - name: "slf4j-simple.jar"
-    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/slf4j-simple.jar"
+    url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/kie/rhba/bamoe/8.1.0.redhat-00002/slf4j-simple.jar"
     md5: "44e25fa5b93454bc9cfc005f8cb98b53"
 
   - name: "kie-server-services-jbpm-cluster-7.81.1.Final-redhat-00006.jar"
-    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/kie-server-services-jbpm-cluster-7.81.1.Final-redhat-00006.jar"
+    url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/kie/rhba/bamoe/8.1.0.redhat-00002/kie-server-services-jbpm-cluster-7.81.1.Final-redhat-00006.jar"
     md5: "8c02331a762ed9f905ba7d7217a92c3c"
 
   - name: "jbpm-event-emitters-kafka-7.81.1.Final-redhat-00006.jar"
-    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/jbpm-event-emitters-kafka-7.81.1.Final-redhat-00006.jar"
+    url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/kie/rhba/bamoe/8.1.0.redhat-00002/jbpm-event-emitters-kafka-7.81.1.Final-redhat-00006.jar"
     md5: "617e69207579e247cb1074e9a0991cda"
