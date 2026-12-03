@@ -1,5 +1,27 @@
 schema_version: 1
 
 # Artifact overrides for CEKit build
-# Used in CI / Brew to provide external artifact URLs / md5 checksums.
-# Locally, artifacts are resolved directly from ~/.cekit/cache.
+from: "registry.access.redhat.com/ubi9/ubi-minimal:latest"
+version: "8.1.0"
+
+packages:
+  content_sets_file: null
+
+artifacts:
+  - name: "jboss-eap-8.1"
+    target: "jboss-eap-8.1.zip"
+    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/jboss-eap-8.1.zip"
+    md5: "73b7cd2d53b0df1051154605f479e90d"
+
+  - name: "bamoe_add_ons_distribution.zip"
+    target: "bamoe-8.1.0-add-ons.zip"
+    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/bamoe-8.1.0-add-ons.zip"
+    md5: "e947c0660b799905d2c862265dbbeb7d"
+
+  - name: "javax.inject-1.jar"
+    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/javax.inject-1.jar"
+    md5: "289075e48b909e9e74e6c915b3631d2e"
+
+  - name: "jakarta.inject-api-2.0.1.jar"
+    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/jakarta.inject-api-2.0.1.jar"
+    md5: "72003bf6efcc8455d414bbd7da86c11c"

@@ -1,0 +1,14 @@
+schema_version: 1
+
+# Artifact overrides for CEKit build
+from: "registry.access.redhat.com/ubi9/ubi-minimal:latest"
+version: "8.1.0"
+
+packages:
+  content_sets_file: null
+
+artifacts:
+  - name: "bamoe_add_ons_distribution.zip"
+    target: "bamoe-8.1.0-add-ons.zip"
+    url: "https://na.artifactory.swg-devops.com/artifactory/hyc-bamoe-team-generic-local/8.1.0-dev/bamoe-8.1.0-add-ons.zip"
+    md5: "e947c0660b799905d2c862265dbbeb7d"
