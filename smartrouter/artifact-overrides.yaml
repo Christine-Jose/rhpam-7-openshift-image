@@ -10,5 +10,5 @@ packages:
 artifacts:
   - name: "bamoe_add_ons_distribution.zip"
     target: "bamoe-8.1.0-add-ons.zip"
-    url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/kie/rhba/bamoe/8.1.0.redhat-00002/bamoe-8.1.0-add-ons.zip"
+    url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/kie/rhba/bamoe/8.1.0.redhat-00002/bamoe-8.1.0.redhat-00002-add-ons.zip"
     md5: "e947c0660b799905d2c862265dbbeb7d"

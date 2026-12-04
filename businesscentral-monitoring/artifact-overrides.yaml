@@ -10,10 +10,10 @@ packages:
 artifacts:
   - name: "jboss-eap-8.1"
     target: "jboss-eap-8.1.zip"
-    url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/kie/rhba/bamoe/8.1.0.redhat-00002/jboss-eap-8.1.zip"
+    url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/jboss/eap/jboss-eap/8.1.7.GA-redhat-00004/jboss-eap-8.1.7.GA-redhat-00004-server.zip"
     md5: "73b7cd2d53b0df1051154605f479e90d"
 
   - name: "bamoe_business_central_monitoring_distribution.zip"
     target: "bamoe-8.1.0-monitoring-eap8.zip"
-    url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/kie/rhba/bamoe/8.1.0.redhat-00002/bamoe-8.1.0-monitoring-eap8.zip"
+    url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/kie/rhba/bamoe/8.1.0.redhat-00002/bamoe-8.1.0.redhat-00002-monitoring-eap8.zip"
     md5: "711179c4dbf58d036309fd11787f1fd1"
