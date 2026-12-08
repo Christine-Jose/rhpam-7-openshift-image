@@ -27,13 +27,16 @@ artifacts:
     md5: "7350a172227231b1406d3d2178de2d7f"
 
   - name: "slf4j-simple.jar"
+    target: "slf4j-simple.jar"
     url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/slf4j/slf4j-simple/1.7.30.redhat-00005/slf4j-simple-1.7.30.redhat-00005.jar"
     md5: "44e25fa5b93454bc9cfc005f8cb98b53"
 
   - name: "kie-server-services-jbpm-cluster-7.81.1.Final-redhat-00006.jar"
+    target: "kie-server-services-jbpm-cluster-7.81.1.Final-redhat-00006.jar"
     url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/kie/server/kie-server-services-jbpm-cluster/7.81.1.Final-redhat-00006/kie-server-services-jbpm-cluster-7.81.1.Final-redhat-00006.jar"
     md5: "8c02331a762ed9f905ba7d7217a92c3c"
 
   - name: "jbpm-event-emitters-kafka-7.81.1.Final-redhat-00006.jar"
+    target: "jbpm-event-emitters-kafka-7.81.1.Final-redhat-00006.jar"
     url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/jbpm/jbpm-event-emitters-kafka/7.81.1.Final-redhat-00006/jbpm-event-emitters-kafka-7.81.1.Final-redhat-00006.jar"
     md5: "617e69207579e247cb1074e9a0991cda"

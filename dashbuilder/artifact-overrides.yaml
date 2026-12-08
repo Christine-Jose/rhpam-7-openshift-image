@@ -19,9 +19,11 @@ artifacts:
     md5: "e947c0660b799905d2c862265dbbeb7d"
 
   - name: "javax.inject-1.jar"
+    target: "javax.inject-1.jar"
     url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/kie/rhba/bamoe/8.1.0.redhat-00002/javax.inject-1.jar"
     md5: "289075e48b909e9e74e6c915b3631d2e"
 
   - name: "jakarta.inject-api-2.0.1.jar"
+    target: "jakarta.inject-api-2.0.1.jar"
     url: "https://artifactory-pnc.limited-use.ibm.com/artifactory/pnc-mvn-rh-builds/org/kie/rhba/bamoe/8.1.0.redhat-00002/jakarta.inject-api-2.0.1.jar"
     md5: "72003bf6efcc8455d414bbd7da86c11c"
